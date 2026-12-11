@@ -73,7 +73,7 @@
       Retrievix
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective date: November 26, 2026 · Last updated: December 4, 2026</div>
+    <div class="meta">Effective date: November 26, 2026 · Last updated: December 11, 2026</div>
   </div>
 </header>
 
@@ -96,7 +96,7 @@
 
     <h2>2. What the app does on your device</h2>
     <ul>
-      <li><strong>Scan.</strong> Retrievix looks through the folders you allow (see section 3) for photos, videos, audio
+      <li><strong>Scan.</strong> Retrievix looks through shared storage with your permission (see section 3) for photos, videos, audio
         and documents that you normally can’t see: files in hidden folders, files the system has moved to its trash, cached copies,
         and files whose name or extension doesn’t match their content. To do this it reads file names, sizes, dates,
         folder structure and the beginning of each file (to recognise its type). This happens only on your device.</li>
@@ -107,7 +107,7 @@
       <li><strong>Vault.</strong> Files you import into the Vault are copied into the app’s private storage and the
         originals are deleted. You can restore them to the public folders above at any time. The Vault is not
         encrypted and has no password.</li>
-      <li><strong>Search.</strong> Searching for documents by name covers the folders you allow and is done locally on
+      <li><strong>Search.</strong> Searching for documents by name uses the same access as a scan and runs locally on
         your device.</li>
       <li><strong>WhatsApp message backup (optional).</strong> If you turn this feature on and grant notification
         access, the app saves the text of WhatsApp message notifications your phone receives — conversation name,
@@ -125,11 +125,8 @@
       <table>
         <tr><th>Permission</th><th>Why we need it</th></tr>
         <tr>
-          <td>Access to folders you choose<br><span class="muted">(granted folder by folder in the system folder picker)</span></td>
-          <td>To scan and search those folders, including hidden folders inside them, for recoverable files, to preview
-            them, and to move the files you recover into the Recycle Bin. The app cannot see folders you have not
-            allowed. You can remove a folder at any time in Settings → Folders to search. Used only on the device. The
-            app does not request “All files access”.</td>
+          <td>All files access (Android 11 or later); selected folders (Android 8–10)</td>
+          <td>On Android 11 or later, you can enable All files access in Android settings to scan and search shared storage, including hidden files, preview results and move files you select into the Recycle Bin. You can turn it off in the same settings. It does not give access to other apps’ private data. On older versions you select individual folder trees. Files are processed on your device. Image reminders use separately selected folders, not All files access.</td>
         </tr>
         <tr>
           <td>Storage<br><span class="muted">(Android 8–10 only)</span></td>
@@ -152,9 +149,15 @@
       do not request internet access. Starting with version 1.1 the app also uses internet access, your device’s
       advertising ID, Android’s ad services where available, and the Google Play install referrer, for the ads,
       measurement and notifications described in section 4. The app does not request access to your contacts, camera,
-      microphone, call logs, SMS or location. The flashlight button on the notification toolbar (version 1.1 and later)
-      only turns the camera flash on and off; it does not use the camera and needs no camera permission. The app runs a
-      foreground service only while the light is on.</p>
+      microphone, call logs, SMS or location. The toolbar uses Android’s aggregate sent- and received-byte
+      counters to show the combined upload and download rate locally. It does not inspect traffic or send speed readings.
+      A foreground service supports the toolbar while enabled.
+      When notifications are allowed, the toolbar includes recovery reminders by default. On the device, it can
+      react to screen and power changes, battery level, media volume, network changes, app installation or removal,
+      ad clicks, storage usage, and new pictures and changes to screenshot counts in supported folders you have authorized. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
+      display the newly installed app’s name if Android makes it available. We do not request an inventory of
+      installed apps or send their names, volume levels, network rates, or file names with reminder analytics.
+      Turn off the toolbar or the recovery reminders channel in Android settings to stop these reminders.</p>
 
     <h2>4. Ads, measurement and notifications (version 1.1 and later)</h2>
     <p>
@@ -239,11 +242,11 @@
         with this ID. We use it to decide whether ads are shown to installs from a given channel, to choose which
         devices receive notifications, and to measure our marketing.</li>
       <li><strong>Notifications.</strong> The app registers its notification token with our server, together with the
-        random installation ID, your device’s time zone and system language, so that we can send messages at a suitable
-        local time. Most of these messages are silent: they only let the app check, on your device, whether to show a
-        reminder to look for recoverable files — at most three a day, never between 10 pm and 8 am, and not on a day you
-        have already opened the app. You can turn notifications off in your device’s settings; we stop sending to tokens
-        that have not been active for a while.</li>
+        random installation ID, your device’s time zone and app display language, so that we can send messages at a suitable
+        local time. A silent message can prompt an on-device reminder check. Category reminders have a separate limit
+        of three per day and do not appear on a day when you have already opened the app. Periodic recovery reminders
+        use their own timing and template limits. You can turn notifications off in your device’s settings; we stop
+        sending to tokens that have not been active for a while.</li>
       <li><strong>Crash reports.</strong> If the app crashes or stops responding, Firebase Crashlytics sends a report
         the next time you open the app. Before it is sent, the app removes the error message, so
         the report only describes the app’s code and never contains your files, file names, folder names or messages. We
