@@ -126,7 +126,7 @@
         <tr><th>Permission</th><th>Why we need it</th></tr>
         <tr>
           <td>All files access (Android 11 or later); selected folders (Android 8–10)</td>
-          <td>On Android 11 or later, you can enable All files access in Android settings to scan and search shared storage, including hidden files, preview results and move files you select into the Recycle Bin. You can turn it off in the same settings. It does not give access to other apps’ private data. On older versions you select individual folder trees. Files are processed on your device. Image reminders use separately selected folders, not All files access.</td>
+          <td>On Android 11 or later, All files access lets you scan and search shared storage, preview results and move files you select. It does not give access to other apps’ private data. In version 1.1.4, if you choose scans and image reminders, the app also checks the system image index for new screenshots and photos in Pictures and DCIM on primary shared storage while in the background. Names, folders and timestamps are checked locally; image contents are not opened or uploaded for reminders. You can choose scans only, switch off image reminders in the app, or revoke All files access in Android settings. Earlier Android 11+ builds that offer image reminders use separately selected folders for them. Android 8–10 uses the folder trees you select for scanning and image reminders.</td>
         </tr>
         <tr>
           <td>Storage<br><span class="muted">(Android 8–10 only)</span></td>
@@ -154,7 +154,7 @@
       A foreground service supports the toolbar while enabled.
       When notifications are allowed, the toolbar includes recovery reminders by default. On the device, it can
       react to screen and power changes, battery level, media volume, network changes, app installation or removal,
-      ad clicks, storage usage, and new pictures and changes to screenshot counts in supported folders you have authorized. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
+      ad clicks and storage usage. If you have enabled image reminders, new indexed photos or screenshots can also trigger a reminder, with the storage scope described above. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
       display the newly installed app’s name if Android makes it available. We do not request an inventory of
       installed apps or send their names, volume levels, network rates, or file names with reminder analytics.
       Turn off the toolbar or the recovery reminders channel in Android settings to stop these reminders.</p>
