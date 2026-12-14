@@ -73,7 +73,7 @@
       Retrievix
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective date: November 26, 2026 · Last updated: December 11, 2026</div>
+    <div class="meta">Effective date: November 26, 2026 · Last updated: December 14, 2026</div>
   </div>
 </header>
 
@@ -126,7 +126,7 @@
         <tr><th>Permission</th><th>Why we need it</th></tr>
         <tr>
           <td>All files access (Android 11 or later); selected folders (Android 8–10)</td>
-          <td>On Android 11 or later, All files access lets you scan and search shared storage, preview results and move files you select. It does not give access to other apps’ private data. In version 1.1.4, if you choose scans and image reminders, the app also checks the system image index for new screenshots and photos in Pictures and DCIM on primary shared storage while in the background. Names, folders and timestamps are checked locally; image contents are not opened or uploaded for reminders. You can choose scans only, switch off image reminders in the app, or revoke All files access in Android settings. Earlier Android 11+ builds that offer image reminders use separately selected folders for them. Android 8–10 uses the folder trees you select for scanning and image reminders.</td>
+          <td>On Android 11 or later, All files access lets you scan and search shared storage, preview results and move files you select. It does not give access to other apps’ private data. In version 1.1.4, you could choose scans only or scans with image reminders. From version 1.1.5, granting this access through Retrievix also enables photo and screenshot reminders. Upgrading preserves your previous choice. If you chose scans only or turned off image reminders, the update does not turn them on. For reminders, Retrievix checks in the background the names, folders and timestamps of new images in the system index for Pictures and DCIM on primary shared storage. It does not open or upload images for reminders. To stop reminders, turn off the toolbar in the app or disable the recovery reminders channel in Android settings. Revoking All files access also stops file scans and background image checks. Android 8–10 uses the folder trees you select for scanning and image reminders.</td>
         </tr>
         <tr>
           <td>Storage<br><span class="muted">(Android 8–10 only)</span></td>
@@ -138,7 +138,7 @@
           <td>Only for the WhatsApp message backup described above.</td>
         </tr>
         <tr>
-          <td>Notifications<br><span class="muted">(Android 13 and later)</span></td>
+          <td>Notifications<br><span class="muted">(required to start a recovery scan from version 1.1.5)</span></td>
           <td>To show the shortcut toolbar (which you can turn off in Settings), occasional reminders to check for
             recoverable files and, from version 1.1, notifications sent through our server (see section 4).</td>
         </tr>
@@ -154,7 +154,7 @@
       A foreground service supports the toolbar while enabled.
       When notifications are allowed, the toolbar includes recovery reminders by default. On the device, it can
       react to screen and power changes, battery level, media volume, network changes, app installation or removal,
-      ad clicks and storage usage. If you have enabled image reminders, new indexed photos or screenshots can also trigger a reminder, with the storage scope described above. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
+      ad clicks and storage usage. New photos or screenshots in the locations described above can also trigger a reminder. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
       display the newly installed app’s name if Android makes it available. We do not request an inventory of
       installed apps or send their names, volume levels, network rates, or file names with reminder analytics.
       Turn off the toolbar or the recovery reminders channel in Android settings to stop these reminders.</p>
