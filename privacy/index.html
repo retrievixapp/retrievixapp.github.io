@@ -62,6 +62,18 @@
   th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; }
   .table-wrap { overflow-x: auto; }
+  .card { overflow-wrap: anywhere; }
+  .summary p { margin: 0; }
+  .summary p + p { margin-top: 12px; }
+  @media (max-width: 600px) {
+    .card { padding: 6px 16px 20px; }
+    .partners, .partners tbody, .partners tr, .partners td { display: block; }
+    .partners tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .partners tr + tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .partners td { padding: 4px 0; border: 0; }
+    .partners td:first-child { font-weight: 600; }
+    .partners td:last-child::before { content: 'Data: '; font-weight: 600; }
+  }
   footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 16px 32px; }
 </style>
 </head>
@@ -73,25 +85,28 @@
       Retrievix
     </div>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective date: November 26, 2026 · Last updated: December 16, 2026</div>
+    <div class="meta">Effective date: November 26, 2026 · Last updated: December 25, 2026</div>
   </div>
 </header>
 
 <main>
   <div class="wrap card">
     <div class="summary">
-      <strong>In short:</strong> Retrievix finds hidden photos, videos, audio and documents that are still stored
-      <em>on your device</em> and helps you bring them back. Everything happens on your phone: your files, file names, scan results and backed-up messages are never uploaded, and there is no account. Versions 1.0.x have no ads and do
-      not connect to the internet. Starting with version 1.1, Retrievix is free with ads: it uses Google AdMob (with AppLovin as an additional ad source) to show ads, Adjust to measure installs and ad revenue, and Google Firebase for notifications and crash reports. These partners and
-      our own server receive the device and usage information described in sections 4 and 5, never your files or
-      messages.
+      <p><strong>What stays on your phone:</strong> Retrievix scans and recovers files locally. We don’t upload
+        your files, file names, search terms, lists of scan results or saved WhatsApp messages. No account is required.</p>
+      <p><strong>What goes online:</strong> Versions 1.0.x work offline without ads. From version 1.1, the app and
+        its partners use device and usage data for ads, measurement, notifications and crash reports. Usage events
+        may include counts of items found or recovered, not the items themselves.</p>
+      <p><strong>What’s new in 1.1.17:</strong> TopOn and its ad exchange join Google AdMob, and Unity Ads joins
+        AppLovin as a possible ad source. An ad partner can receive a request even if you never see its ad.
+        See <a href="#partners">who processes what</a> and <a href="#choices">your choices</a>.</p>
     </div>
 
     <h2>1. Who we are</h2>
     <p>
       This Privacy Policy explains how the Retrievix Android app (“Retrievix”, “the app”, “we”, “us”) handles
       information. It applies to the app distributed on Google Play under the package name
-      <code>com.retrievix.recovery</code>. By using the app you agree to this Policy.
+      <code>com.retrievix.recovery</code>. This notice explains our practices. It does not replace your choices about consent.
     </p>
 
     <h2>2. What the app does on your device</h2>
@@ -155,40 +170,70 @@
       When notifications are allowed, the toolbar includes recovery reminders by default. On the device, it can
       react to screen and power changes, battery level, media volume, network changes, app installation or removal,
       ad clicks and storage usage. New photos or screenshots in the locations described above can also trigger a reminder. A reminder can use a matching scan result count already in memory, or use the current battery level to suggest a recovery goal. A goal is not a count of files found. Storage reminders can show current storage usage. A reminder may
-      display the newly installed app’s name if Android makes it available. We do not request an inventory of
-      installed apps or send their names, volume levels, network rates, or file names with reminder analytics.
+      display the newly installed app’s name if Android makes it available. The reminder feature does not send an inventory of
+      installed apps, their names, volume levels, network rates or file names with reminder analytics.
+      Advertising software may separately check for apps or stores visible to it under Android’s rules (section 4).
       Turn off the toolbar or the recovery reminders channel in Android settings to stop these reminders.</p>
 
-    <h2>4. Ads, measurement and notifications (version 1.1 and later)</h2>
+    <h2 id="partners">4. Ads, measurement and notifications (version 1.1 and later)</h2>
     <p>
-      Versions 1.0.x do not show ads, do not include any advertising, analytics or tracking software, do not use your
-      advertising ID and do not connect to the internet. Starting with version 1.1, Retrievix shows ads, can receive
-      notifications and uses the following partners. None of them receives your files, file names, file contents, scan
-      results or saved messages.
+      Versions 1.0.x do not connect to the internet or include ads, analytics or tracking software.
+      Starting with version 1.1, Retrievix uses Google AdMob to show ads. From 1.1.17, the app can also use
+      TopOn. Both platforms are enabled by default when the app receives a configuration allowing ads.
+      Ad availability depends on the app version, region, settings, network availability and applicable privacy choices.
+    </p>
+    <p>
+      <strong>Before an ad appears.</strong> Some components of our partners’ software can start when you open
+      the app and may access device identifiers or technical information before an ad request or privacy prompt.
+      Retrievix checks Google’s User Messaging Platform (UMP) before requesting ads. The app can request and
+      save ads in advance. To select an ad, an advertising platform may send a request to several ad networks
+      or buyers. They may process request data even if they don’t supply the ad or no ad is shown.
+      Including a network’s software does not mean it participates in every request.
+    </p>
+    <p>
+      The partners below do not receive copies of your files, lists of files found, searches or saved messages
+      from Retrievix. Section 5 explains the usage statistics we collect, including scan counts.
     </p>
     <div class="table-wrap">
-      <table>
-        <tr><th>Partner</th><th>What it does</th><th>Information it collects</th></tr>
+      <table class="partners">
+        <tr><th scope="col">Partner</th><th scope="col">What it does</th><th scope="col">Data it may process</th></tr>
         <tr>
           <td>Google AdMob, including the User Messaging Platform<br>
             <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a></td>
-          <td>Shows ads in the app, measures them and helps prevent fraud. In the EEA, the UK and Switzerland it asks for
-            your consent before personalised ads.</td>
-          <td>Advertising ID and app set ID, IP address (which may be used to estimate your general location),
+          <td>Manages privacy messages and choices, selects and measures ads and helps prevent fraud.
+            Google can also bid for ad space through TopOn.</td>
+          <td>Advertising ID and app set ID, privacy choices, IP address (which may be used to estimate your general location),
             interactions with ads (such as views and taps), app launches and diagnostic information about app and
             ad performance.</td>
         </tr>
         <tr>
-          <td>AppLovin, through Google AdMob mediation<br>
-            <a href="https://www.applovin.com/privacy/">AppLovin privacy policy</a></td>
-          <td>An additional ad source: when AdMob selects it, AppLovin provides the ad shown in the app. It follows the
-            consent choice you make in the app’s consent form.</td>
-          <td>Advertising ID, IP address (which may be used to estimate your general location), device and app
-            information, and interactions with its ads (such as views and taps).</td>
+          <td>TopOn and TopOn ADX (including the SmartDigimkt SDK, also called SDM)<br>
+            <a href="https://www.toponad.net/en/privacy-policy">TopOn advertising privacy policy</a></td>
+          <td>From 1.1.17, TopOn manages requests to ad sources. Its exchange, TopOn ADX, connects buyers
+            who can bid to show ads. These services deliver and measure ads and detect fraud.</td>
+          <td>Advertising ID, IP address and approximate location, device and network details, language,
+            hardware and sensor information, app and SDK versions, privacy signals, request times, ad views,
+            clicks and diagnostics. TopOn lists information about installed apps as optional, depending on
+            configuration and device restrictions.</td>
+        </tr>
+        <tr>
+          <td>AppLovin<br><a href="https://legal.applovin.com/privacy/">AppLovin privacy policy</a></td>
+          <td>May participate as an ad source through a configured advertising platform. It can bid for,
+            deliver and measure ads and check for invalid traffic.</td>
+          <td>Advertising and app set IDs, IP address and approximate location, device settings and integrity
+            signals, app, network and session details, privacy preferences and ad interactions.</td>
+        </tr>
+        <tr>
+          <td>Unity Ads<br><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity app user privacy policy</a></td>
+          <td>From 1.1.17, Unity Ads can provide ads through an advertising platform when enabled. It uses
+            data for ad delivery, measurement, analytics and fraud prevention.</td>
+          <td>Device and user identifiers, approximate location, app activity such as session duration,
+            ad interactions and diagnostics. <a href="https://docs.unity.com/en-us/grow/ads/privacy/google-data-safety">Unity’s SDK disclosure</a>
+            also lists purchase history for advertising and analytics. Retrievix does not ask you for payment card details.</td>
         </tr>
         <tr>
           <td>Adjust<br><a href="https://www.adjust.com/terms/privacy-policy/">Adjust privacy policy</a></td>
-          <td>Measures which ad campaigns lead to installs, ad revenue and uninstalls. In the EEA, the UK and
+          <td>Measures campaign performance, installs, uninstalls and ad revenue reported by AdMob or TopOn. In the EEA, the UK and
             Switzerland the app uses Adjust only if you consent in the app’s consent form.</td>
           <td>Advertising ID, device and app information, IP address, install referrer information, and in-app events
             such as finishing the introduction, allowing a folder, completing a scan or a recovery, and ad revenue.
@@ -251,16 +296,16 @@
         the next time you open the app. Before it is sent, the app removes the error message, so
         the report only describes the app’s code and never contains your files, file names, folder names or messages. We
         use crash reports only to find and fix problems.</li>
-      <li><strong>Your choices.</strong> You can reset or delete your advertising ID in your device’s settings
-        (Settings › Privacy › Ads, or Google › Ads, depending on your device). If you are in the EEA, the UK or
-        Switzerland, you can change your consent at any time under “Privacy settings” in the app’s Settings; it covers
-        personalised ads, Adjust, Google Analytics for Firebase and the app usage events described in section 5.</li>
+      <li id="choices"><strong>Your choices.</strong> Where available, open <strong>Settings › Privacy settings</strong>
+        in Retrievix to review or change your choices. You may still see non-personalised ads. You can also limit
+        or delete your advertising ID in Android’s ad settings. This does not erase information already held by a
+        partner. See <a href="#eea">section 6</a> and <a href="#us">section 7</a> for regional choices.</li>
     </ul>
 
     <h2>5. Information we collect ourselves</h2>
     <p>
-      We do not require an account and do not collect your name, email address, phone number, contacts, files or
-      messages through the app. Starting with version 1.1, our server receives the random installation ID, the install
+      We do not require an account or ask you to submit your name, email address, phone number, contacts, files or
+      messages to our server. Starting with version 1.1, our server receives the random installation ID, the install
       attribution, and the notification token, time zone and language described in section 4.
     </p>
     <p>
@@ -270,7 +315,9 @@
       recovered, notification permission choices, how long each screen was open, how the previous session ended (for
       example closed normally, crashed, stopped responding or closed by the system to free memory) and, after a crash,
       the type of error (never the error message), which notifications were shown or tapped, and whether an ad was shown
-      or tapped and the ad revenue reported for it. Each event comes with the random installation ID, the app version,
+      or tapped and the ad revenue reported for it. Ad events can include the platform, ad source, placement,
+      identifiers for a request or display, loading time, errors and revenue amount and currency. We use these
+      details to measure ad performance and diagnose delivery problems. Each event comes with the random installation ID, the app version,
       your device model, Android version, region setting, app language and the ad channel your install was attributed
       to. Events never contain file names, folder names you created, file contents, search terms, messages or scan
       results beyond counts. Install and ad measurement also goes through Adjust as described in section 4.
@@ -280,30 +327,46 @@
       is available.
     </p>
     <p>
+      <strong>Local ad statistics.</strong> From 1.1.17, when usage measurement is allowed, the app can
+      compare recent ad performance using times and revenue amounts stored on your phone. It uses up to
+      30 samples from the last seven days per device region, ad format and platform. It discards older samples
+      when updating a group and clears this history when it records a refusal of usage measurement.
+    </p>
+    <p>
       If you contact us by email (for example via “Feedback” in the app), we will receive your email address and
       the content of your message. We use it only to respond to you and keep it only as long as needed for that
       purpose.
     </p>
 
-    <h2>6. Users in the EEA, UK and Switzerland</h2>
+    <h2 id="eea">6. Users in the EEA, UK and Switzerland</h2>
     <p>
       Depending on where you live, you may have the right to access, correct, delete or restrict the processing of
       your personal data, to object to processing, to data portability, and to lodge a complaint with your local data
-      protection authority. Unless you consent in the consent form shown by the app, we do not show you personalised
-      ads, the app does not use Adjust and it does not send app usage events; you can change your choice under
-      “Privacy settings”. Apart from the information our partners process as
-      described in section 4, the only personal data we may hold is the random installation ID with its install
-      attribution, notification token, time zone and language, the app usage events described in section 5, and any
-      email you send us; contact us to exercise these rights.
+      protection authority. In these regions, personalised ads require your consent. Retrievix uses Adjust
+      and sends usage events to our server and Google Analytics for Firebase only when measurement is allowed
+      by your consent choices. You can review or withdraw consent in <strong>Settings › Privacy settings</strong>.
+      Withdrawing consent does not undo processing that has already taken place. For access or deletion requests
+      about the information we hold (sections 4 and 5), <a href="#contact">contact us</a>.
     </p>
 
-    <h2>7. Users in the United States</h2>
+    <h2 id="us">7. Users in the United States</h2>
     <p>
-      Versions 1.0.x do not sell or share personal information. Starting with version 1.1, our advertising partners
-      may use your advertising ID and the information in section 4 to show you personalised ads, which may count as
-      “sharing” for targeted advertising under US state laws such as the California Consumer Privacy Act. We do not
-      sell personal information for money. You can opt out by deleting or resetting your advertising ID in your
-      device’s settings.
+      We do not sell personal information for money. From version 1.1, disclosing identifiers, device and
+      app activity, ad interactions and approximate location to advertising partners for targeted ads may count
+      as a “sale” or “sharing” under some state laws. Versions 1.0.x do not make these disclosures.
+    </p>
+    <p>
+      Depending on your state, you may have the right to opt out of sale, sharing or targeted advertising,
+      or to request access, correction or deletion. To make a request, <a href="#contact">contact us</a>
+      and tell us which choice you want to exercise. Do not send files, saved messages or account passwords.
+      You can also use <strong>Privacy settings</strong> in the app where offered. Resetting an advertising ID
+      alone is not a substitute for opting out.
+    </p>
+    <p>
+      For choices about data held directly by a partner, see the policies in <a href="#partners">section 4</a>,
+      <a href="https://applovin.com/en/privacy-data-request">AppLovin’s privacy request portal</a> or
+      <a href="https://unity.com/legal/game-player-and-app-user-privacy-faq">Unity’s privacy controls</a>.
+      On Unity ads that display a privacy icon, tap it to review your options.
     </p>
 
     <h2>8. Children’s privacy</h2>
@@ -315,9 +378,10 @@
 
     <h2>9. Data retention and security</h2>
     <p>
-      Your files, scan results and saved messages stay on your device until you delete them or uninstall the app; we
-      never receive them. Information collected by Google, AppLovin and Adjust is kept according to their own policies linked in
-      section 4. We keep the installation ID, install attribution, notification token, time zone, language and app
+      Your files, lists of scan results and saved messages stay on your device. See section 2 for how to keep
+      or delete them. Uninstalling the app does not erase records already sent to us or our partners.
+      Google, TopOn, AppLovin, Unity and Adjust each describe their own retention practices and privacy
+      request procedures in the policies linked in <a href="#partners">section 4</a>. We keep the installation ID, install attribution, notification token, time zone, language and app
       usage events only as long as needed for the purposes in sections 4 and 5. We take reasonable measures to protect
       the limited information we handle, such as this attribution and feedback emails, but no method of transmission or
       storage is completely secure.
@@ -330,7 +394,7 @@
       its Google Play page.
     </p>
 
-    <h2>11. Contact us</h2>
+    <h2 id="contact">11. Contact us</h2>
     <p>
       If you have questions about this Policy or want to exercise your privacy rights, contact us at
       <a href="mailto:sk01023543151@gmail.com">sk01023543151@gmail.com</a>.
